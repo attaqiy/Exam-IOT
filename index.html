@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Controller Transporter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== HALAMAN LOGIN (tanpa tampilan konsol) ===== -->
+<div class="page show" id="login">
+  <div class="blobs"><i></i><i></i><i></i></div>
+  <main class="lg">
+    <section class="hero">
+      <h1>Controller <span>Transporter</span></h1>
+      <p>Sistem autentikasi pengendali kendaraan otomatis</p>
+      <div class="track"><svg class="agv" viewBox="0 0 120 60" width="150" height="75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="42" y="6" width="34" height="18" rx="2" stroke="#fbbf24" fill="#fbbf2418"/><path d="M59 6v18M42 15h34" stroke="#fbbf24" opacity=".6"/>
+        <rect x="18" y="24" width="82" height="6" rx="2"/><rect x="10" y="30" width="98" height="14" rx="5" fill="#67e8f91a"/>
+        <path d="M24 37h16M48 37h8" opacity=".6"/><circle cx="102" cy="37" r="2" fill="#67e8f9" class="led"/>
+        <g class="wh" style="transform-origin:30px 48px"><circle cx="30" cy="48" r="7"/><path d="M30 41v14M23 48h14"/></g>
+        <g class="wh" style="transform-origin:88px 48px"><circle cx="88" cy="48" r="7"/><path d="M88 41v14M81 48h14"/></g>
+      </svg></div>
+    </section>
+    <form class="card" id="lf" autocomplete="on">
+      <h2>Masuk</h2>
+      <p class="sub">Silakan masuk untuk mengakses sistem kendali unit</p>
+      <label for="user">Username</label>
+      <div class="inp"><input id="user" value="admin" autocomplete="username"></div>
+      <label for="pass">Password <a href="#" id="forgot">Lupa Sandi?</a></label>
+      <div class="inp"><input id="pass" type="password" value="12345" autocomplete="current-password"><button type="button" id="eye" title="Tampilkan sandi">Lihat</button></div>
+      <button class="go" id="go" type="submit">Masuk ke Sistem Transporter →</button>
+      <div class="links"><a href="#" id="help">Bantuan Koneksi</a><a href="#" id="diag">Diagnostik Sinyal</a></div>
+    </form>
+  </main>
+</div>
+
+<!-- ===== HALAMAN KONTROL (konsol) ===== -->
+<div class="page" id="app">
+  <div class="console">
+    <aside class="shell L">
+      <button class="sh" id="sL">L &nbsp;− Kecepatan</button>
+      <div class="cross">
+        <button class="key f" data-k="F"><b>▲</b>UP</button>
+        <button class="key l" data-k="L"><b>◀</b>LEFT</button>
+        <button class="key r" data-k="R"><b>▶</b>RIGHT</button>
+        <button class="key bk" data-k="B"><b>▼</b>DOWN</button>
+      </div>
+    </aside>
+
+    <section class="screen">
+      <header class="sbar">
+        <div class="mini"><b>CONTROLLER <em>TRANSPORTER</em></b></div>
+        <div class="right"><span class="op" id="op">admin</span><button id="logout">Logout</button></div>
+      </header>
+      <div class="hud">
+        <div class="status" id="status"><i class="dot red"></i><span>Status: <b>Terputus</b></span></div>
+        <div class="radar"><span class="ring"></span><span class="ring r2"></span></div>
+        <div class="now" id="now">STANDBY</div>
+        <p class="hint" id="hint">Silakan hubungkan Bluetooth untuk mengontrol transporter</p>
+        <div class="speed" id="speed"><small>KECEPATAN</small><i data-s="1"></i><i data-s="2"></i><i data-s="3"></i></div>
+        <div class="log" id="log">Perintah: —</div>
+        <small class="kb">Keyboard: F B L R = gerak · S / Spasi = stop</small>
+      </div>
+    </section>
+
+    <aside class="shell R">
+      <button class="sh" id="sR">R &nbsp;+ Kecepatan</button>
+      <div class="face">
+        <button class="fb bt" id="bt"><span id="btl">Hubungkan Bluetooth</span></button>
+        <button class="fb gr" id="grip"><span>GRIP</span></button>
+        <button class="fb re" id="rel"><span>Release</span></button>
+        <button class="fb st" id="stop"><span>STOP</span></button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
